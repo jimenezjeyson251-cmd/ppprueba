@@ -1,0 +1,519 @@
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Jeyson 💗 Genesis</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  font-family:Arial, sans-serif;
+  background:black;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* Fondo morado */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at top, #6a00ff, black 70%);
+  z-index:-2;
+}
+
+/* Intro negro que desaparece */
+#intro{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  animation:fadeOutIntro 3s forwards;
+}
+
+@keyframes fadeOutIntro{
+  0%{opacity:1;}
+  100%{opacity:0;visibility:hidden;}
+}
+
+/* Login */
+#login{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:1;
+  position:relative;
+  padding:10px;
+}
+
+#login input{
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  margin:10px;
+  width:80%;
+  max-width:300px;
+}
+
+#login button{
+  padding:10px 25px;
+  background:#ff00aa;
+  border:none;
+  border-radius:10px;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#login button:hover{
+  background:#b30077;
+}
+
+/* Contenido */
+#contenido{
+  display:none;
+  padding:20px;
+  text-align:center;
+  animation:fadeIn 2s ease forwards;
+  position:relative;
+}
+
+/* Carta */
+.carta{
+  max-width:800px;
+  margin:20px auto 50px auto;
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 25px rgba(255,0,170,0.5);
+  font-size:18px;
+  line-height:1.6;
+  text-align:center;
+  word-wrap:break-word;
+}
+
+/* Estilo sobre animado */
+.sobre{
+  max-width:800px;
+  margin:20px auto;
+  position:relative;
+  perspective:1000px;
+  cursor:pointer;
+}
+
+.sobre .flap{
+  width:100%;
+  height:100%;
+  background:rgba(255,0,170,0.1);
+  border-radius:15px;
+  position:absolute;
+  top:0; left:0;
+  transform-origin:top center;
+  transform:rotateX(90deg);
+  transition:0.8s ease-in-out;
+}
+
+.sobre.abrir .flap{
+  transform:rotateX(0deg);
+}
+
+.sobre .contenidoCarta{
+  opacity:0;
+  transition:1s ease;
+  padding:20px;
+}
+
+.sobre.abrir .contenidoCarta{
+  opacity:1;
+}
+
+/* Galería responsiva */
+.grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+}
+
+/* Cuadros proporción 9:16, escalables */
+.card{
+  cursor:pointer;
+  border-radius:15px;
+  overflow:hidden;
+  transition:0.4s;
+  border:2px solid #ff00aa;
+  width: calc((100vw - 120px)/5);
+  aspect-ratio: 9 / 16;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card img,
+.card video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.card:hover{
+  transform: scale(1.05);
+  box-shadow:0 0 20px #ff00aa;
+}
+
+/* Modal */
+#modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.95);
+  justify-content:center;
+  align-items:center;
+  z-index:10000;
+  overflow:auto;
+}
+
+#modal img,
+#modal video{
+  max-width:90%;
+  max-height:90%;
+}
+
+#cerrar{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:40px;
+  cursor:pointer;
+  color:white;
+}
+
+/* Corazones */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:#ff66aa;
+  animation:subir 6s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes subir{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Estrellas */
+.star{
+  position:fixed;
+  top:0;
+  color:white;
+  opacity:0.8;
+  animation:caer linear infinite;
+  pointer-events:none;
+}
+
+@keyframes caer{
+  0%{transform:translateY(-10px);opacity:1;}
+  100%{transform:translateY(100vh);opacity:0;}
+}
+
+/* Ajustes móviles */
+@media (max-width:1200px){
+  .card{
+    width: calc((100vw - 80px)/3); /* 3 cuadros por fila */
+  }
+}
+@media (max-width:768px){
+  .card{
+    width: calc((100vw - 40px)/2); /* 2 cuadros por fila */
+  }
+  .carta, .sobre{
+    padding:15px;
+  }
+}
+@media (max-width:480px){
+  .card{
+    width: calc(100vw - 20px); /* 1 cuadro por fila */
+  }
+  body{
+    font-size:14px;
+    padding:5px;
+  }
+  #login input{
+    width:90%;
+  }
+  .carta, .sobre{
+    padding:10px;
+    font-size:16px;
+  }
+  .sobre .contenidoCarta pre{
+    font-size:14px;
+  }
+  .corazon{
+    font-size:18px !important;
+  }
+}
+
+/* Imágenes y videos flexibles */
+img, video{
+  max-width:100%;
+  height:auto;
+  display:block;
+  margin:0 auto;
+}
+</style>
+</head>
+<body>
+
+<div id="intro"></div>
+
+<div id="login">
+<h2 style="color:#ffffff;">Acceso privado 💗</h2>
+<input type="password" id="password" placeholder="Contraseña">
+<button onclick="verificar()">Acceder</button>
+<p id="error" style="color:#ff4d6d;"></p>
+<div id="extraBotones"></div>
+<div id="pistaMensaje" style="display:none; margin-top:10px; color:#ffffff; font-weight:bold;"></div>
+</div>
+
+<div id="contenido">
+
+<h1 style="color:#ffffff;">Nuestra Historia 💗</h1>
+
+<div class="carta">
+<p>
+Genesis, desde que llegaste a mi vida todo cambió.  
+No eres solo mi novia, eres mi paz, mi alegría y mi lugar seguro.  
+Cada recuerdo contigo es un tesoro que guardo en el corazón.  
+Gracias por existir, por sonreír conmigo, por apoyarme y por elegirme cada día.  
+Prometo seguir construyendo nuestra historia con amor, paciencia y sueños juntos.  
+Te amo hoy, mañana y siempre. 💗
+</p>
+</div>
+
+<div class="grid" id="galeria"></div>
+
+<!-- Botón sobre animado -->
+<div class="sobre" id="sobreCarta">
+<button id="botonCarta" onclick="abrirSobre()" style="
+padding:10px 25px;
+background:#ff00aa;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+transition:0.3s;
+">Leer Carta 💌</button>
+
+<div class="flap"></div>
+<div class="contenidoCarta carta">
+<pre style="text-align:center; white-space: pre-wrap; font-family:inherit; font-size:18px; line-height:1.6;">
+Monito… 💗  
+
+Desde el 4 de mayo del año pasado mi vida cambió.  
+No ha sido un camino perfecto, y eso lo sabemos.  
+Hemos pasado por rupturas, peleas, momentos difíciles y desconfianza…  
+pero aun así, aquí estamos.  
+
+Y si algo me ha demostrado todo eso, es que lo nuestro no es algo superficial.  
+Es algo que lucha, que duele, que aprende y que vuelve a intentarlo.  
+
+Tú eres tierna, sensible, con un corazón enorme…  
+pero también fuerte, con carácter, y eso es algo que admiro profundamente.  
+Porque cuando amas, amas de verdad.  
+
+Sé que no siempre he sido perfecto.  
+Sé que hemos cometido errores.  
+Pero si algo tengo claro es que te amo…  
+te amo más de lo que a veces sé explicar.  
+
+Cuando estamos juntos, todo se siente correcto.  
+Tu risa, tu mirada, la manera en que me abrazas…  
+ahí encuentro mi paz.  
+
+Sueño con un futuro contigo.  
+Sueño con crecer a tu lado.  
+Con aprender a ser mejores juntos.  
+Con construir algo estable, fuerte y lleno de amor.  
+
+Y sí… algún día me gustaría mirarte a los ojos  
+y prometerte para siempre delante de todos.  
+Formar una familia bonita, llena de respeto, confianza y cariño.  
+
+No prometo que nunca habrá dificultades,  
+pero sí prometo elegirte todos los días.  
+Prometo intentarlo.  
+Prometo luchar por nosotros.  
+
+Gracias por seguir aquí.  
+Gracias por amarme incluso en mis errores.  
+
+Te adoro… y te amo con todo mi corazón. 💗  
+Siempre tú y yo.  
+
+Jeyson Jimenez 💗  
+08/02/2026
+</pre>
+</div>
+</div>
+
+<audio id="musica" loop></audio>
+</div>
+
+<div id="modal">
+<span id="cerrar" onclick="cerrar()">×</span>
+<div id="contenidoModal"></div>
+</div>
+
+<script>
+let imagenes=["WhatsApp Image 2026-02-11 at 8.31.43 PM (1).jpeg",
+"WhatsApp Image 2026-02-11 at 8.31.43 PM.jpeg",
+"WhatsApp Image 2026-02-11 at 8.31.44 PM.jpeg",
+"WhatsApp Image 2026-02-11 at 8.31.47 PM (1).jpeg",
+"WhatsApp Image 2026-02-11 at 8.31.47 PM (2).jpeg",
+"WhatsApp Image 2026-02-11 at 8.31.47 PM (3).jpeg",
+"WhatsApp Image 2026-02-11 at 8.31.47 PM (4).jpeg",
+"WhatsApp Image 2026-02-11 at 8.31.47 PM.jpeg",
+"foto1.jpeg.jpeg"];
+
+let videos=["WhatsApp Video 2026-02-11 at 8.31.43 PM.mp4",
+"WhatsApp Video 2026-02-11 at 8.31.44 PM.mp4",
+"WhatsApp Video 2026-02-11 at 8.31.46 PM.mp4",
+"WhatsApp Video 2026-02-11 at 8.31.47 PM (1).mp4",
+"WhatsApp Video 2026-02-11 at 8.31.47 PM (2).mp4",
+"WhatsApp Video 2026-02-11 at 8.31.47 PM (3).mp4",
+"WhatsApp Video 2026-02-11 at 8.31.47 PM (4).mp4",
+"WhatsApp Video 2026-02-11 at 8.31.47 PM.mp4",
+"WhatsApp Video 2026-02-11 at 8.31.48 PM.mp4"];
+
+let canciones=["Rauw Alejandro - Amar De Nuevo (Official Lyric Video) [bumSM2ZcmRo].mp3"];
+
+function mezclar(array){ return array.sort(()=>Math.random()-0.5); }
+
+function verificar(){
+let pass=document.getElementById("password").value;
+if(pass==="genejey4525"){
+document.getElementById("login").style.display="none";
+document.getElementById("contenido").style.display="block";
+cargarGaleria();
+iniciarMusica();
+}else{
+document.getElementById("error").innerText="Contraseña incorrecta 💔😢";
+document.getElementById("extraBotones").innerHTML=
+`<button onclick="reiniciarIntento()">Intentar de nuevo</button>`;
+}
+}
+
+function reiniciarIntento(){
+document.getElementById("password").value="";
+document.getElementById("error").innerText="";
+document.getElementById("extraBotones").innerHTML=
+`<button onclick="mostrarPista()">Pista</button>`;
+}
+
+function mostrarPista(){
+let pista=document.getElementById("pistaMensaje");
+pista.innerText="Tu nombre fusionado con el mío con esa fecha tan especial";
+pista.style.display="block";
+}
+
+function cargarGaleria(){
+let galeria=document.getElementById("galeria");
+galeria.innerHTML="";
+let todo=mezclar([...imagenes,...videos]);
+
+todo.forEach(item=>{
+let div=document.createElement("div");
+div.classList.add("card");
+if(item.endsWith(".mp4")){
+div.innerHTML=`<video src="${item}" autoplay muted loop playsinline></video>`;
+}else{
+div.innerHTML=`<img src="${item}">`;
+}
+div.onclick=()=>abrir(item);
+galeria.appendChild(div);
+});
+}
+
+function abrir(item){
+let modal=document.getElementById("modal");
+let contenido=document.getElementById("contenidoModal");
+modal.style.display="flex";
+if(item.endsWith(".mp4")){
+contenido.innerHTML=`<video src="${item}" controls autoplay loop></video>`;
+}else{
+contenido.innerHTML=`<img src="${item}">`;
+}
+}
+
+function cerrar(){
+document.getElementById("modal").style.display="none";
+document.getElementById("contenidoModal").innerHTML="";
+}
+
+function iniciarMusica(){
+let audio=document.getElementById("musica");
+audio.src=canciones[0];
+audio.volume=0;
+audio.play().catch(()=>{});
+let volumen=0;
+let fade=setInterval(()=>{
+if(volumen<1){
+volumen+=0.05;
+audio.volume=volumen;
+}else{
+clearInterval(fade);
+}
+},200);
+}
+
+/* Animación del sobre */
+function abrirSobre(){
+const sobre=document.getElementById("sobreCarta");
+sobre.classList.add("abrir");
+sobre.scrollIntoView({behavior:"smooth"});
+}
+
+/* Corazones */
+function crearCorazon(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+20+"px";
+heart.style.animationDuration=Math.random()*3+3+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(crearCorazon,300);
+
+/* Estrellas */
+function crearEstrella(){
+const star=document.createElement("div");
+star.classList.add("star");
+star.innerHTML="✦";
+star.style.left=Math.random()*100+"vw";
+star.style.fontSize=Math.random()*10+8+"px";
+star.style.animationDuration=Math.random()*5+5+"s";
+document.body.appendChild(star);
+setTimeout(()=>{star.remove();},8000);
+}
+setInterval(crearEstrella,200);
+</script>
+
+</body>
+</html>
